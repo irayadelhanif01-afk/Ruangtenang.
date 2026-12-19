@@ -1,0 +1,3039 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#050711" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>RUANG TENANG — Personal Wellness Web App</title>
+  <style>
+    :root {
+      --bg-base: #050711;
+      --bg-surface: #101729;
+      --bg-surface-elevated: #151f38;
+      --bg-glass: rgba(16, 23, 41, 0.82);
+      --accent-blue: #638BFF;
+      --accent-purple: #9C8CFF;
+      --accent-soft: rgba(99, 139, 255, 0.14);
+      --text-primary: #F4F7FF;
+      --text-secondary: #AAB5D3;
+      --text-muted: #7683A8;
+      --border-subtle: rgba(138, 168, 255, 0.16);
+      --border-strong: rgba(156, 140, 255, 0.36);
+      --danger: #FF6B8B;
+      --success: #5EEAD4;
+      --warning: #FBBF24;
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+      --shadow-card: 0 14px 36px rgba(2, 4, 12, 0.55);
+      --glow-blue: 0 0 28px rgba(99, 139, 255, 0.28);
+      --glow-purple: 0 0 34px rgba(156, 140, 255, 0.24);
+      --bottom-nav-height: 70px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+      touch-action: manipulation;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      touch-action: manipulation;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .app-shell {
+      position: relative;
+      min-height: 100dvh;
+      max-width: 760px;
+      margin: 0 auto;
+      padding-top: calc(12px + var(--safe-top));
+      padding-bottom: calc(var(--bottom-nav-height) + 28px + var(--safe-bottom));
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    .app-header {
+      position: sticky;
+      top: calc(8px + var(--safe-top));
+      z-index: 30;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(99, 139, 255, 0.24), rgba(156, 140, 255, 0.22));
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      box-shadow: var(--glow-blue);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      transition: transform 0.14s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+
+    .chip-btn:active {
+      transform: scale(0.96);
+    }
+
+    .chip-btn.active {
+      background: linear-gradient(135deg, rgba(99, 139, 255, 0.25), rgba(156, 140, 255, 0.24));
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .page-section {
+      display: none;
+      animation: fadeSlideIn 0.24s ease;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-elevated {
+      background: linear-gradient(160deg, rgba(21, 31, 56, 0.96), rgba(16, 23, 41, 0.96));
+      border: 1px solid var(--border-strong);
+    }
+
+    .greeting-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      border: 1px solid var(--border-subtle);
+      color: var(--accent-purple);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      margin: 0 0 6px;
+      font-size: 23px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      margin: 0 0 14px;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+    }
+
+    .comfort-box {
+      padding: 15px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(99, 139, 255, 0.09);
+      border: 1px solid rgba(138, 168, 255, 0.22);
+      margin-bottom: 14px;
+    }
+
+    .comfort-text {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 750;
+      line-height: 1.3;
+    }
+
+    .section-subtitle {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(99, 139, 255, 0.14);
+      color: #A9C0FF;
+      border: 1px solid rgba(99, 139, 255, 0.25);
+      white-space: nowrap;
+    }
+
+    .tag-pill.purple {
+      background: rgba(156, 140, 255, 0.15);
+      color: #C4BAFF;
+      border-color: rgba(156, 140, 255, 0.28);
+    }
+
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .dash-grid.two-col {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+      .dash-grid.equal-col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: transform 0.14s ease, opacity 0.18s ease, background 0.18s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-sm {
+      padding: 7px 11px;
+      font-size: 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+      color: #060916;
+      box-shadow: var(--glow-blue);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .btn-purple {
+      background: rgba(156, 140, 255, 0.18);
+      border: 1px solid var(--border-strong);
+      color: #E3DEFF;
+    }
+
+    .btn-danger {
+      background: rgba(255, 107, 139, 0.14);
+      border: 1px solid rgba(255, 107, 139, 0.35);
+      color: #FF9BB0;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .quick-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 13px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      text-align: left;
+      transition: transform 0.14s ease, border-color 0.18s ease;
+    }
+
+    .quick-tile:active {
+      transform: scale(0.98);
+    }
+
+    .quick-tile-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .quick-tile-desc {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .field-group {
+      margin-bottom: 13px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 650;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .field-input,
+    .field-select,
+    .field-textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      background: rgba(5, 7, 17, 0.72);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .field-input:focus,
+    .field-select:focus,
+    .field-textarea:focus {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(99, 139, 255, 0.16);
+    }
+
+    .field-textarea {
+      min-height: 105px;
+      resize: vertical;
+    }
+
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-bottom: 13px;
+    }
+
+    @media (min-width: 520px) {
+      .mood-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .mood-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 13px;
+      font-weight: 650;
+      color: var(--text-secondary);
+      text-align: left;
+    }
+
+    .mood-option.selected {
+      background: linear-gradient(135deg, rgba(99, 139, 255, 0.22), rgba(156, 140, 255, 0.22));
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .entry-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .entry-card {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .entry-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .entry-title {
+      font-size: 14.5px;
+      font-weight: 750;
+      color: var(--text-primary);
+    }
+
+    .entry-meta {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .entry-body {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      white-space: pre-line;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 24px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(5, 7, 17, 0.45);
+      border: 1px dashed var(--border-subtle);
+    }
+
+    .empty-title {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .empty-desc {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* BREATHING & REST */
+    .breath-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 10px;
+      text-align: center;
+    }
+
+    .breath-orb-wrap {
+      position: relative;
+      width: 210px;
+      height: 210px;
+      display: grid;
+      place-items: center;
+      margin: 10px 0 18px;
+    }
+
+    .breath-halo {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(99, 139, 255, 0.24), rgba(156, 140, 255, 0.08) 65%, transparent 72%);
+      transform: scale(0.76);
+      transition: transform 0.8s ease;
+    }
+
+    .breath-orb {
+      width: 146px;
+      height: 146px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 35% 30%, rgba(156, 140, 255, 0.36), rgba(99, 139, 255, 0.22) 60%, rgba(16, 23, 41, 0.92));
+      border: 1.5px solid var(--border-strong);
+      box-shadow: var(--glow-blue), var(--glow-purple);
+      transform: scale(0.8);
+      transition: transform 0.8s ease;
+      z-index: 2;
+    }
+
+    .breath-orb.inhale .breath-orb,
+    .breath-orb.inhale {
+      transform: scale(1.12);
+    }
+
+    .breath-orb-wrap.inhale .breath-halo {
+      transform: scale(1.15);
+    }
+
+    .breath-orb-wrap.inhale .breath-orb {
+      transform: scale(1.12);
+    }
+
+    .breath-orb-wrap.hold .breath-halo {
+      transform: scale(1.15);
+    }
+
+    .breath-orb-wrap.hold .breath-orb {
+      transform: scale(1.12);
+    }
+
+    .breath-orb-wrap.exhale .breath-halo {
+      transform: scale(0.76);
+    }
+
+    .breath-orb-wrap.exhale .breath-orb {
+      transform: scale(0.8);
+    }
+
+    .breath-phase {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #E7E3FF;
+    }
+
+    .breath-sec {
+      font-size: 24px;
+      font-weight: 800;
+      margin-top: 2px;
+      color: var(--text-primary);
+    }
+
+    .timer-readout {
+      font-size: 38px;
+      font-weight: 850;
+      letter-spacing: 0.04em;
+      margin: 8px 0;
+      color: var(--text-primary);
+    }
+
+    .preset-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pill-choice {
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .pill-choice.active {
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+      color: #060916;
+      border-color: transparent;
+    }
+
+    /* SOUND THERAPY */
+    .sound-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 560px) {
+      .sound-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .sound-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      text-align: left;
+    }
+
+    .sound-card.selected {
+      border-color: var(--border-strong);
+      background: linear-gradient(135deg, rgba(99, 139, 255, 0.18), rgba(156, 140, 255, 0.15));
+    }
+
+    .sound-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .sound-desc {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent-blue);
+      cursor: pointer;
+    }
+
+    /* HYDRATION */
+    .water-cups {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+      margin: 12px 0 14px;
+    }
+
+    .water-cup {
+      padding: 11px 8px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    .water-cup.filled {
+      background: rgba(99, 139, 255, 0.22);
+      border-color: var(--accent-blue);
+      color: var(--text-primary);
+    }
+
+    /* VIRTUAL AQUARIUM */
+    .aquarium-tank {
+      position: relative;
+      height: 220px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(99, 139, 255, 0.24), transparent 50%),
+        radial-gradient(circle at 80% 15%, rgba(94, 234, 212, 0.14), transparent 55%),
+        linear-gradient(180deg, rgba(16, 33, 62, 0.95) 0%, rgba(7, 15, 33, 0.98) 78%, rgba(14, 24, 44, 1) 100%);
+      border: 1px solid var(--border-strong);
+      margin-bottom: 12px;
+      user-select: none;
+    }
+
+    .aqua-fish {
+      position: absolute;
+      font-size: 24px;
+      line-height: 1;
+      will-change: transform;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+      pointer-events: none;
+    }
+
+    .aqua-bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(186, 225, 255, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      pointer-events: none;
+      animation: floatBubble 1.8s ease-out forwards;
+    }
+
+    @keyframes floatBubble {
+      0% {
+        opacity: 0.9;
+        transform: translateY(0) scale(0.7);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-75px) scale(1.25);
+      }
+    }
+
+    /* DREAM BUNKER */
+    .bunker-card {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .bunker-card.achieved {
+      border-color: rgba(94, 234, 212, 0.45);
+      background: rgba(94, 234, 212, 0.08);
+    }
+
+    /* BOTTOM NAV */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 35;
+      height: calc(var(--bottom-nav-height) + var(--safe-bottom));
+      padding-bottom: var(--safe-bottom);
+      background: rgba(9, 13, 26, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 650;
+    }
+
+    .nav-item.active {
+      color: var(--text-primary);
+    }
+
+    .nav-item.active .nav-icon-wrap {
+      background: rgba(99, 139, 255, 0.2);
+      color: var(--accent-blue);
+      border-color: rgba(99, 139, 255, 0.35);
+    }
+
+    .nav-icon-wrap {
+      width: 32px;
+      height: 24px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      border: 1px solid transparent;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    /* TOAST */
+    .toast-wrap {
+      position: fixed;
+      top: calc(74px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      width: calc(100% - 32px);
+      max-width: 440px;
+      pointer-events: none;
+    }
+
+    .toast-msg {
+      padding: 11px 15px;
+      border-radius: var(--radius-md);
+      background: rgba(21, 31, 56, 0.96);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 650;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      animation: fadeSlideIn 0.2s ease;
+    }
+
+    .toast-msg.success {
+      border-color: rgba(94, 234, 212, 0.5);
+    }
+
+    .toast-msg.warning {
+      border-color: rgba(251, 191, 36, 0.55);
+    }
+
+    /* MODAL / CONFIRM DIALOG */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(3, 5, 13, 0.78);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .modal-title {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 750;
+    }
+
+    .modal-desc {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    /* FINGERPRINT LOCK OVERLAY */
+    .lock-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: radial-gradient(circle at 50% 24%, rgba(99, 139, 255, 0.22), rgba(5, 7, 17, 0.98) 65%);
+      backdrop-filter: blur(16px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .fp-box {
+      width: 100%;
+      max-width: 340px;
+      padding: 26px 20px;
+      border-radius: var(--radius-lg);
+      background: rgba(16, 23, 41, 0.9);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+    }
+
+    .fp-btn {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      margin: 16px auto 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(99, 139, 255, 0.25), rgba(156, 140, 255, 0.25));
+      border: 2px solid var(--border-strong);
+      color: var(--text-primary);
+      box-shadow: var(--glow-blue);
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      transition: transform 0.15s ease;
+    }
+
+    .fp-btn.holding {
+      transform: scale(1.06);
+      border-color: var(--success);
+      box-shadow: 0 0 34px rgba(94, 234, 212, 0.35);
+    }
+
+    .fp-bar-track {
+      width: 100%;
+      height: 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .fp-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-blue), var(--success));
+      transition: width 0.06s linear;
+    }
+  </style>
+</head>
+<body>
+  <!-- FINGERPRINT LOCK SCREEN -->
+  <div id="lockScreen" class="lock-overlay" aria-modal="true" role="dialog">
+    <div class="fp-box">
+      <div class="greeting-pill" style="margin-bottom:8px;">Kunci Ruang Tenang</div>
+      <h2 style="margin:0 0 6px; font-size:20px; font-weight:800;">Sentuh &amp; Tahan Jari</h2>
+      <p style="margin:0; font-size:13px; color:var(--text-secondary);">Tahan tombol sidik jari hingga 100% untuk membuka ruang pribadimu.</p>
+
+      <button id="fingerprintHoldBtn" type="button" class="fp-btn" aria-label="Tahan jari untuk membuka">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 0 0 8 11a4 4 0 1 1 8 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0 0 15.171 17m3.839 1.174c.75-.87 1.378-1.842 1.86-2.899M4.5 11a7.5 7.5 0 0 1 14.37-3" />
+        </svg>
+      </button>
+
+      <div id="fingerprintStatusText" style="font-size:13px; font-weight:700; color:var(--text-primary);">0% • Tahan jari Anda...</div>
+      <div class="fp-bar-track">
+        <div id="fingerprintProgressBar" class="fp-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toastWrap" class="toast-wrap" aria-live="polite"></div>
+
+  <!-- CONFIRM / PROMPT MODAL -->
+  <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 id="confirmModalTitle" class="modal-title">Konfirmasi</h3>
+      <p id="confirmModalDesc" class="modal-desc"></p>
+      <div id="confirmInputWrap" class="field-group hidden">
+        <input id="confirmModalInput" type="password" class="field-input" placeholder="Masukkan password..." />
+      </div>
+      <div class="btn-row" style="justify-content:flex-end;">
+        <button id="confirmCancelBtn" type="button" class="btn btn-sm btn-secondary">Batal</button>
+        <button id="confirmOkBtn" type="button" class="btn btn-sm btn-danger">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="brand-block">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">RUANG TENANG</h1>
+          <p class="brand-sub">Ruang aman pribadi • Tersimpan lokal</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="headerLockBtn" type="button" class="chip-btn" title="Kunci Layar">Kunci</button>
+        <button id="headerNotifBtn" type="button" class="chip-btn" title="Notifikasi">Notif</button>
+        <button id="headerRestBtn" type="button" class="chip-btn" title="Waktu Istirahat">Istirahat</button>
+        <button id="headerBreathBtn" type="button" class="chip-btn" title="Pernapasan">Napas</button>
+        <button id="headerSoundBtn" type="button" class="chip-btn" title="Terapi Suara">Suara</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- 1. BERANDA -->
+      <section id="page-home" class="page-section active">
+        <div class="card card-elevated">
+          <div id="greetingBadge" class="greeting-pill">Selamat datang</div>
+          <h2 class="hero-title">Bagaimana perasaanmu hari ini?</h2>
+          <p class="hero-sub">Ambil jeda sejenak. Semua catatanmu tersimpan di perangkat ini.</p>
+
+          <div class="comfort-box">
+            <p id="comfortMessageText" class="comfort-text"></p>
+          </div>
+
+          <div class="btn-row">
+            <button id="nextComfortBtn" type="button" class="btn btn-secondary">Pesan Penenang Lain</button>
+            <button id="goMoodFromHomeBtn" type="button" class="btn btn-primary">Catat Mood Hari Ini</button>
+          </div>
+        </div>
+
+        <div class="dash-grid two-col">
+          <div class="card">
+            <div class="section-header">
+              <div>
+                <h3 class="section-title">Mood Terakhir</h3>
+                <p id="lastMoodMeta" class="section-subtitle">Belum ada catatan mood</p>
+              </div>
+              <span id="lastMoodBadge" class="tag-pill">-</span>
+            </div>
+            <p id="lastMoodNote" class="entry-body">Catat suasana hatimu agar lebih mudah mengenali ritme hari ini.</p>
+          </div>
+
+          <div class="card">
+            <div class="section-header">
+              <div>
+                <h3 class="section-title">Akses Cepat</h3>
+                <p class="section-subtitle">Pilih ruang yang kamu butuhkan</p>
+              </div>
+            </div>
+            <div class="quick-grid">
+              <button type="button" class="quick-tile" data-nav="breathing">
+                <span class="quick-tile-title">Latihan Napas</span>
+                <span class="quick-tile-desc">Tarik &amp; hembuskan pelan</span>
+              </button>
+              <button type="button" class="quick-tile" data-nav="rest">
+                <span class="quick-tile-title">Waktu Istirahat</span>
+                <span class="quick-tile-desc">Timer jeda &amp; rehat</span>
+              </button>
+              <button type="button" class="quick-tile" data-nav="sound">
+                <span class="quick-tile-title">Terapi Suara</span>
+                <span class="quick-tile-desc">Hujan, ombak &amp; alam</span>
+              </button>
+              <button type="button" class="quick-tile" data-nav="more">
+                <span class="quick-tile-title">Air, Mimpi &amp; Cita-Cita</span>
+                <span class="quick-tile-desc">Bungker, syukur &amp; akuarium</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. CURHAT -->
+      <section id="page-curhat" class="page-section">
+        <div class="card">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Ruang Curhat</h2>
+              <p class="section-subtitle">Tulis apa saja yang sedang mengganjal tanpa perlu disensor</p>
+            </div>
+            <span id="curhatCountBadge" class="tag-pill">0 catatan</span>
+          </div>
+
+          <form id="curhatForm">
+            <div class="field-group">
+              <label for="curhatTitleInput" class="field-label">Judul Singkat (Opsional)</label>
+              <input id="curhatTitleInput" type="text" class="field-input" maxlength="80" placeholder="Misalnya: Kepala terasa penuh..." />
+            </div>
+            <div class="field-group">
+              <label for="curhatBodyInput" class="field-label">Isi Curhatan</label>
+              <textarea id="curhatBodyInput" class="field-textarea" maxlength="2000" placeholder="Ceritakan pelan-pelan di sini..." required></textarea>
+            </div>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">Simpan Curhat</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="section-header">
+            <div>
+              <h3 class="section-title">Riwayat Curhat</h3>
+              <p class="section-subtitle">Tersimpan aman di browser perangkat ini</p>
+            </div>
+          </div>
+          <div id="curhatList" class="entry-list"></div>
+        </div>
+      </section>
+
+      <!-- 3. MOOD -->
+      <section id="page-mood" class="page-section">
+        <div class="card">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Cek Mood Harian</h2>
+              <p class="section-subtitle">Pilih kondisi emosimu saat ini</p>
+            </div>
+            <span id="selectedMoodPreview" class="tag-pill purple">Sangat Senang</span>
+          </div>
+
+          <form id="moodForm">
+            <div id="moodOptionsContainer" class="mood-grid"></div>
+            <div class="field-group">
+              <label for="moodNoteInput" class="field-label">Catatan Singkat Mood (Opsional)</label>
+              <input id="moodNoteInput" type="text" class="field-input" maxlength="160" placeholder="Apa yang memicu perasaan ini hari ini?" />
+            </div>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">Simpan Mood</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="section-header">
+            <div>
+              <h3 class="section-title">Riwayat Mood</h3>
+              <p class="section-subtitle">Jejak suasana hatimu dari waktu ke waktu</p>
+            </div>
+          </div>
+          <div id="moodList" class="entry-list"></div>
+        </div>
+      </section>
+
+      <!-- 4. DIARY -->
+      <section id="page-diary" class="page-section">
+        <div class="card">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Jurnal Harian (Diary)</h2>
+              <p class="section-subtitle">Rekam momen, pelajaran, atau cerita harimu</p>
+            </div>
+            <span id="diaryCountBadge" class="tag-pill">0 entri</span>
+          </div>
+
+          <form id="diaryForm">
+            <div class="dash-grid equal-col" style="margin-top:0; margin-bottom:13px;">
+              <div class="field-group" style="margin-bottom:0;">
+                <label for="diaryDateInput" class="field-label">Tanggal</label>
+                <input id="diaryDateInput" type="date" class="field-input" required />
+              </div>
+              <div class="field-group" style="margin-bottom:0;">
+                <label for="diaryTitleInput" class="field-label">Judul Catatan</label>
+                <input id="diaryTitleInput" type="text" class="field-input" maxlength="90" placeholder="Judul catatan harian..." required />
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="diaryBodyInput" class="field-label">Isi Jurnal</label>
+              <textarea id="diaryBodyInput" class="field-textarea" maxlength="3000" placeholder="Tuliskan cerita harimu di sini..." required></textarea>
+            </div>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">Simpan Jurnal</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="section-header">
+            <div>
+              <h3 class="section-title">Daftar Jurnal</h3>
+              <p class="section-subtitle">Semua catatan tersusun berdasarkan waktu simpan</p>
+            </div>
+          </div>
+          <div id="diaryList" class="entry-list"></div>
+        </div>
+      </section>
+
+      <!-- 5. LAINNYA (NAPAS, ISTIRAHAT, SUARA, SURAT DIRI, BUNKER CITA-CITA, AIR, SYUKUR, AKUARIUM, DREAM JOURNAL, BACKUP) -->
+      <section id="page-more" class="page-section">
+        <!-- WAKTU ISTIRAHAT -->
+        <div id="restPanel" class="card card-elevated">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Waktu Istirahat</h2>
+              <p class="section-subtitle">Ambil jeda terukur untuk mengistirahatkan mata &amp; pikiran</p>
+            </div>
+            <span id="restStatusBadge" class="tag-pill">Siap</span>
+          </div>
+
+          <div class="preset-pills">
+            <button type="button" class="pill-choice active" data-rest-preset="5">5m</button>
+            <button type="button" class="pill-choice" data-rest-preset="10">10m</button>
+            <button type="button" class="pill-choice" data-rest-preset="15">15m</button>
+            <button type="button" class="pill-choice" data-rest-preset="25">25m</button>
+          </div>
+
+          <div class="breath-stage" style="padding:6px 4px 10px;">
+            <div id="restTimerDisplay" class="timer-readout">05:00</div>
+            <p id="restHintText" class="entry-body" style="margin-bottom:12px;">Duduk santai, lepaskan bahu, dan biarkan pikiran melambat.</p>
+            <div class="btn-row" style="justify-content:center;">
+              <button id="restStartBtn" type="button" class="btn btn-primary">Mulai Istirahat</button>
+              <button id="restPauseBtn" type="button" class="btn btn-secondary">Jeda</button>
+              <button id="restResetBtn" type="button" class="btn btn-secondary">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- LATIHAN PERNAPASAN -->
+        <div id="breathingPanel" class="card">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Latihan Pernapasan (4-4-6)</h2>
+              <p class="section-subtitle">Tarik napas 4 detik • Tahan 4 detik • Hembuskan 6 detik</p>
+            </div>
+            <span id="breathSessionBadge" class="tag-pill purple">Siap</span>
+          </div>
+
+          <div class="preset-pills">
+            <button type="button" class="pill-choice active" data-breath-min="1">1 Menit</button>
+            <button type="button" class="pill-choice" data-breath-min="3">3 Menit</button>
+            <button type="button" class="pill-choice" data-breath-min="5">5 Menit</button>
+          </div>
+
+          <div class="breath-stage">
+            <div id="breathOrbWrap" class="breath-orb-wrap">
+              <div class="breath-halo"></div>
+              <div class="breath-orb">
+                <div id="breathPhaseLabel" class="breath-phase">SIAP</div>
+                <div id="breathSecLabel" class="breath-sec">4s</div>
+              </div>
+            </div>
+            <div id="breathRemainingLabel" class="tag-pill" style="margin-bottom:12px;">Sisa sesi: 01:00</div>
+            <div class="btn-row" style="justify-content:center;">
+              <button id="breathStartBtn" type="button" class="btn btn-primary">Mulai Sesi</button>
+              <button id="breathPauseBtn" type="button" class="btn btn-secondary">Jeda</button>
+              <button id="breathResetBtn" type="button" class="btn btn-secondary">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TERAPI SUARA -->
+        <div id="soundPanel" class="card">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Terapi Suara Ambient</h2>
+              <p class="section-subtitle">Suara sintetis lembut tanpa perlu file eksternal</p>
+            </div>
+            <span id="soundStatusBadge" class="tag-pill">Mati</span>
+          </div>
+
+          <div id="soundPresetList" class="sound-list"></div>
+
+          <div class="slider-row">
+            <label for="soundVolumeSlider" class="field-label" style="margin:0; min-width:68px;">Volume</label>
+            <input id="soundVolumeSlider" type="range" min="0" max="100" value="55" />
+            <span id="soundVolumeLabel" class="tag-pill">55%</span>
+          </div>
+
+          <div class="field-group">
+            <label for="soundAutoTimerSelect" class="field-label">Timer Mati Otomatis</label>
+            <select id="soundAutoTimerSelect" class="field-select">
+              <option value="0">Tanpa timer otomatis</option>
+              <option value="5">5 Menit</option>
+              <option value="10">10 Menit</option>
+              <option value="15">15 Menit</option>
+              <option value="30">30 Menit</option>
+            </select>
+          </div>
+
+          <div class="btn-row">
+            <button id="soundToggleBtn" type="button" class="btn btn-primary">Putar Suara</button>
+            <button id="soundStopBtn" type="button" class="btn btn-secondary">Hentikan</button>
+          </div>
+        </div>
+
+        <!-- AIR & CEK HARIAN -->
+        <div id="hydrationPanel" class="card">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Minum Air Putih Hari Ini</h2>
+              <p class="section-subtitle">Target 8 gelas per hari untuk menjaga fokus dan energi</p>
+            </div>
+            <span id="waterCountBadge" class="tag-pill">0 / 8 gelas</span>
+          </div>
+
+          <div id="waterCupsGrid" class="water-cups"></div>
+
+          <div class="btn-row">
+            <button id="addWaterBtn" type="button" class="btn btn-primary">+1 Gelas</button>
+            <button id="resetWaterBtn" type="button" class="btn btn-secondary">Reset Hari Ini</button>
+          </div>
+        </div>
+
+        <!-- VIRTUAL AQUARIUM -->
+        <div id="aquariumPanel" class="card">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Virtual Aquarium</h2>
+              <p class="section-subtitle">Sentuh air untuk membuat gelembung dan amati ikan berenang tenang</p>
+            </div>
+            <span id="aquariumCountBadge" class="tag-pill purple">4 ikan</span>
+          </div>
+
+          <div id="aquariumTank" class="aquarium-tank" aria-label="Akuarium digital"></div>
+
+          <div class="btn-row">
+            <button id="addFishBtn" type="button" class="btn btn-primary">+ Tambah Ikan</button>
+            <button id="feedFishBtn" type="button" class="btn btn-purple">Beri Gelembung</button>
+            <button id="resetFishBtn" type="button" class="btn btn-secondary">Reset Ikan</button>
+          </div>
+        </div>
+
+        <!-- REFLEKSI SYUKUR HARIAN -->
+        <div id="gratitudePanel" class="card">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Refleksi Syukur Harian</h2>
+              <p class="section-subtitle">Catat hal-hal kecil yang patut disyukuri hari ini</p>
+            </div>
+            <span id="gratitudeCountBadge" class="tag-pill">0 catatan</span>
+          </div>
+
+          <form id="gratitudeForm">
+            <div class="field-group">
+              <label for="gratitudeInput" class="field-label">Hal yang Disyukuri</label>
+              <input id="gratitudeInput" type="text" class="field-input" maxlength="220" placeholder="Contoh: Masih bisa tidur nyenyak atau ngobrol santai..." required />
+            </div>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">Simpan Syukur</button>
+            </div>
+          </form>
+
+          <div id="gratitudeList" class="entry-list" style="margin-top:14px;"></div>
+        </div>
+
+        <!-- SURAT UNTUK DIRI DI MASA DEPAN -->
+        <div id="lettersPanel" class="card">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Surat untuk Diri di Masa Depan</h2>
+              <p class="section-subtitle">Terkunci hingga tanggal pembukaan yang kamu tentukan</p>
+            </div>
+            <span id="lettersCountBadge" class="tag-pill purple">0 surat</span>
+          </div>
+
+          <form id="letterForm">
+            <div class="dash-grid equal-col" style="margin-top:0; margin-bottom:13px;">
+              <div class="field-group" style="margin-bottom:0;">
+                <label for="letterCreatedDateInput" class="field-label">Tanggal Tulis</label>
+                <input id="letterCreatedDateInput" type="date" class="field-input" required />
+              </div>
+              <div class="field-group" style="margin-bottom:0;">
+                <label for="letterUnlockDateInput" class="field-label">Tanggal Bisa Dibuka</label>
+                <input id="letterUnlockDateInput" type="date" class="field-input" required />
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="letterTitleInput" class="field-label">Judul Surat</label>
+              <input id="letterTitleInput" type="text" class="field-input" maxlength="90" placeholder="Untuk diriku di hari depan..." required />
+            </div>
+            <div class="field-group">
+              <label for="letterBodyInput" class="field-label">Isi Pesan</label>
+              <textarea id="letterBodyInput" class="field-textarea" maxlength="2500" placeholder="Tuliskan harapan, semangat, atau pengingat untuk masa depan..." required></textarea>
+            </div>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">Kunci &amp; Simpan Surat</button>
+            </div>
+          </form>
+
+          <div id="lettersList" class="entry-list" style="margin-top:14px;"></div>
+        </div>
+
+        <!-- BUNGKER CITA-CITA PER TAHUN -->
+        <div id="dreamBunkerPanel" class="card">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Bungker Cita-Cita</h2>
+              <p class="section-subtitle">Terkunci sampai 31 Desember tahun target. Tanpa tombol batal/hapus; menandai tercapai memakai password.</p>
+            </div>
+            <span id="dreamBunkerCountBadge" class="tag-pill">0 cita-cita</span>
+          </div>
+
+          <div class="btn-row" style="margin-bottom:14px;">
+            <button id="setDreamPasswordBtn" type="button" class="btn btn-sm btn-purple">Atur / Ubah Password Bungker</button>
+            <span id="dreamPasswordStatus" class="tag-pill">Password belum diatur</span>
+          </div>
+
+          <form id="dreamBunkerForm">
+            <div class="dash-grid equal-col" style="margin-top:0; margin-bottom:13px;">
+              <div class="field-group" style="margin-bottom:0;">
+                <label for="dreamTargetYearInput" class="field-label">Tahun Target Bungker</label>
+                <input id="dreamTargetYearInput" type="number" min="2024" max="2099" class="field-input" required />
+              </div>
+              <div class="field-group" style="margin-bottom:0;">
+                <label for="dreamGoalTitleInput" class="field-label">Judul Cita-Cita</label>
+                <input id="dreamGoalTitleInput" type="text" class="field-input" maxlength="100" placeholder="Contoh: Lulus tepat waktu & mandiri" required />
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="dreamGoalNotesInput" class="field-label">Catatan Impian (Opsional)</label>
+              <textarea id="dreamGoalNotesInput" class="field-textarea" style="min-height:78px;" maxlength="1200" placeholder="Langkah atau makna cita-cita ini untukmu..."></textarea>
+            </div>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">Masukkan ke Bungker</button>
+            </div>
+          </form>
+
+          <div id="dreamBunkerList" class="entry-list" style="margin-top:14px;"></div>
+        </div>
+
+        <!-- DREAM JOURNAL -->
+        <div id="dreamJournalPanel" class="card">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Dream Journal</h2>
+              <p class="section-subtitle">Catat mimpi setelah bangun tidur sebelum detailnya memudar</p>
+            </div>
+            <span id="dreamJournalCountBadge" class="tag-pill purple">0 mimpi</span>
+          </div>
+
+          <form id="dreamJournalForm">
+            <div class="dash-grid equal-col" style="margin-top:0; margin-bottom:13px;">
+              <div class="field-group" style="margin-bottom:0;">
+                <label for="dreamDateInput" class="field-label">Tanggal Bangun</label>
+                <input id="dreamDateInput" type="date" class="field-input" required />
+              </div>
+              <div class="field-group" style="margin-bottom:0;">
+                <label for="dreamToneInput" class="field-label">Suasana Mimpi</label>
+                <select id="dreamToneInput" class="field-select">
+                  <option value="Tenang &amp; Damai">Tenang &amp; Damai</option>
+                  <option value="Aneh &amp; Penuh Imajinasi">Aneh &amp; Penuh Imajinasi</option>
+                  <option value="Tegang / Takut">Tegang / Takut</option>
+                  <option value="Samar / Kabur">Samar / Kabur</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="dreamTitleInput" class="field-label">Judul Singkat Mimpi</label>
+              <input id="dreamTitleInput" type="text" class="field-input" maxlength="80" placeholder="Contoh: Terbang di atas kota hujan..." required />
+            </div>
+            <div class="field-group">
+              <label for="dreamStoryInput" class="field-label">Cerita Mimpi</label>
+              <textarea id="dreamStoryInput" class="field-textarea" maxlength="1200" placeholder="Tuliskan potongan adegan, tempat, atau perasaan saat bangun..." required></textarea>
+            </div>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">Simpan Mimpi</button>
+            </div>
+          </form>
+
+          <div id="dreamJournalList" class="entry-list" style="margin-top:14px;"></div>
+        </div>
+
+        <!-- BACKUP & HAPUS SEMUA DATA -->
+        <div class="card">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Cadangan &amp; Kelola Data</h2>
+              <p class="section-subtitle">Simpan salinan JSON atau kosongkan seluruh data perangkat</p>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button id="exportBackupBtn" type="button" class="btn btn-primary">Export Backup (JSON)</button>
+            <label for="importBackupInput" class="btn btn-purple" style="margin:0;">Import Backup (JSON)</label>
+            <input id="importBackupInput" type="file" accept="application/json,.json" class="hidden" />
+            <button id="deleteAllDataBtn" type="button" class="btn btn-danger">Hapus Semua Data</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav" aria-label="Navigasi Utama">
+    <button type="button" class="nav-item active" data-nav="home">
+      <span class="nav-icon-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><polyline points="9 22 9 12 15 12 15 22" /></svg>
+      </span>
+      <span>Beranda</span>
+    </button>
+
+    <button type="button" class="nav-item" data-nav="curhat">
+      <span class="nav-icon-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+      </span>
+      <span>Curhat</span>
+    </button>
+
+    <button type="button" class="nav-item" data-nav="mood">
+      <span class="nav-icon-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M8 14s1.5 2 4 2 4-2 4-2" /><line x1="9" y1="9" x2="9.01" y2="9" /><line x1="15" y1="9" x2="15.01" y2="9" /></svg>
+      </span>
+      <span>Mood</span>
+    </button>
+
+    <button type="button" class="nav-item" data-nav="diary">
+      <span class="nav-icon-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg>
+      </span>
+      <span>Diary</span>
+    </button>
+
+    <button type="button" class="nav-item" data-nav="more">
+      <span class="nav-icon-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /><circle cx="5" cy="12" r="1" /></svg>
+      </span>
+      <span>Lainnya</span>
+    </button>
+  </nav>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "ruang_tenang_data_v1";
+
+      const COMFORT_MESSAGES = [
+        "Kamu tidak harus menyelesaikan semuanya sekaligus. Satu langkah kecil hari ini sudah cukup berarti.",
+        "Perasaan berat yang kamu rasakan sekarang bersifat sementara. Tarik napas pelan dan beri dirimu jeda.",
+        "Tidak apa-apa untuk beristirahat sejenak tanpa merasa bersalah. Pulih juga bagian dari proses.",
+        "Kamu sudah bertahan sejauh ini dengan baik. Apresiasi dirimu hari ini, sekecil apa pun pencapaiannya.",
+        "Pikiran yang penuh perlu ruang kosong. Tulis saja dulu di sini, biar beban di kepalamu sedikit berkurang."
+      ];
+
+      const MOOD_OPTIONS = [
+        { label: "Sangat Senang", emoji: "✨" },
+        { label: "Tenang", emoji: "🌿" },
+        { label: "Biasa Saja", emoji: "☁️" },
+        { label: "Lelah", emoji: "🪫" },
+        { label: "Cemas", emoji: "🌊" },
+        { label: "Sedih", emoji: "🌧️" }
+      ];
+
+      const SOUND_META = {
+        rain: { label: "Suara Hujan", desc: "Rintik hujan lembut menenangkan" },
+        waves: { label: "Suara Ombak", desc: "Deburan ombak pantai berirama" },
+        forest: { label: "Suara Hutan", desc: "Angin & suasana alam teduh" },
+        night: { label: "Suara Malam", desc: "Hening malam yang lembut" }
+      };
+
+      const FISH_EMOJIS = ["🐠", "🐟", "🐡", "🦈", "🐙", "🪼"];
+
+      function getDefaultData() {
+        return {
+          curhat: [],
+          moods: [],
+          diary: [],
+          letters: [],
+          gratitude: [],
+          dreamJournal: [],
+          dreams: [],
+          hydration: {},
+          settings: {
+            comfortIndex: 0,
+            selectedMood: "Sangat Senang",
+            breathMinutes: 1,
+            restMinutes: 5,
+            soundPreset: "rain",
+            soundVolume: 55,
+            soundTimerMinutes: 0,
+            notifEnabled: false,
+            dreamPassword: "",
+            aquariumFishCount: 4
+          }
+        };
+      }
+
+      function createId(prefix) {
+        return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+      }
+
+      function escapeHTML(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function getLocalTodayISO() {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, "0");
+        const day = String(now.getDate()).padStart(2, "0");
+        return `${year}-${month}-${day}`;
+      }
+
+      function formatShortDate(isoStr) {
+        if (!isoStr) return "-";
+        const parts = String(isoStr).split("-");
+        if (parts.length !== 3) return isoStr;
+        const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        if (Number.isNaN(d.getTime())) return isoStr;
+        return d.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
+      }
+
+      function formatDateTime(isoString) {
+        const d = new Date(isoString);
+        if (Number.isNaN(d.getTime())) return "-";
+        return d.toLocaleString("id-ID", {
+          day: "numeric",
+          month: "short",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+      }
+
+      function normalizeData(raw) {
+        const base = getDefaultData();
+        if (!raw || typeof raw !== "object") return base;
+        const s = raw.settings && typeof raw.settings === "object" ? raw.settings : {};
+        return {
+          curhat: Array.isArray(raw.curhat) ? raw.curhat : [],
+          moods: Array.isArray(raw.moods) ? raw.moods : [],
+          diary: Array.isArray(raw.diary) ? raw.diary : [],
+          letters: Array.isArray(raw.letters) ? raw.letters : [],
+          gratitude: Array.isArray(raw.gratitude) ? raw.gratitude : [],
+          dreamJournal: Array.isArray(raw.dreamJournal) ? raw.dreamJournal : [],
+          dreams: Array.isArray(raw.dreams) ? raw.dreams : [],
+          hydration: raw.hydration && typeof raw.hydration === "object" ? raw.hydration : {},
+          settings: {
+            comfortIndex: Number.isFinite(Number(s.comfortIndex)) ? Math.abs(Math.floor(Number(s.comfortIndex))) : 0,
+            selectedMood: typeof s.selectedMood === "string" && s.selectedMood ? s.selectedMood : "Sangat Senang",
+            breathMinutes: [1, 3, 5].includes(Number(s.breathMinutes)) ? Number(s.breathMinutes) : 1,
+            restMinutes: [5, 10, 15, 25].includes(Number(s.restMinutes)) ? Number(s.restMinutes) : 5,
+            soundPreset: SOUND_META[s.soundPreset] ? s.soundPreset : "rain",
+            soundVolume: Number.isFinite(Number(s.soundVolume)) ? Math.max(0, Math.min(100, Number(s.soundVolume))) : 55,
+            soundTimerMinutes: [0, 5, 10, 15, 30].includes(Number(s.soundTimerMinutes)) ? Number(s.soundTimerMinutes) : 0,
+            notifEnabled: Boolean(s.notifEnabled),
+            dreamPassword: typeof s.dreamPassword === "string" ? s.dreamPassword : "",
+            aquariumFishCount: Number.isFinite(Number(s.aquariumFishCount))
+              ? Math.max(1, Math.min(12, Math.floor(Number(s.aquariumFishCount))))
+              : 4
+          }
+        };
+      }
+
+      function loadData() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return getDefaultData();
+          return normalizeData(JSON.parse(raw));
+        } catch (e) {
+          return getDefaultData();
+        }
+      }
+
+      let appData = loadData();
+
+      function saveData() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+        } catch (e) {
+          showToast("Penyimpanan penuh atau tidak tersedia.", "warning");
+        }
+      }
+
+      /* TOAST */
+      const toastWrap = document.getElementById("toastWrap");
+      let toastTimeout = null;
+      function showToast(message, type) {
+        if (!toastWrap) return;
+        clearTimeout(toastTimeout);
+        toastWrap.innerHTML = `<div class="toast-msg ${escapeHTML(type || "info")}">${escapeHTML(message)}</div>`;
+        toastTimeout = setTimeout(() => {
+          toastWrap.innerHTML = "";
+        }, 2600);
+      }
+
+      /* MODAL CONFIRM / PASSWORD */
+      const confirmModal = document.getElementById("confirmModal");
+      const confirmModalTitle = document.getElementById("confirmModalTitle");
+      const confirmModalDesc = document.getElementById("confirmModalDesc");
+      const confirmInputWrap = document.getElementById("confirmInputWrap");
+      const confirmModalInput = document.getElementById("confirmModalInput");
+      const confirmCancelBtn = document.getElementById("confirmCancelBtn");
+      const confirmOkBtn = document.getElementById("confirmOkBtn");
+      let pendingModalAction = null;
+
+      function closeConfirmModal() {
+        confirmModal.classList.add("hidden");
+        confirmModalInput.value = "";
+        pendingModalAction = null;
+      }
+
+      function openModalDialog(opts) {
+        confirmModalTitle.textContent = opts.title || "Konfirmasi";
+        confirmModalDesc.textContent = opts.message || "";
+        confirmOkBtn.textContent = opts.confirmText || "Ya, Lanjutkan";
+        confirmOkBtn.className = `btn btn-sm ${opts.danger === false ? "btn-primary" : "btn-danger"}`;
+
+        if (opts.withInput) {
+          confirmInputWrap.classList.remove("hidden");
+          confirmModalInput.type = opts.inputType || "password";
+          confirmModalInput.placeholder = opts.placeholder || "Masukkan password...";
+          confirmModalInput.value = "";
+        } else {
+          confirmInputWrap.classList.add("hidden");
+          confirmModalInput.value = "";
+        }
+
+        pendingModalAction = opts.onConfirm || null;
+        confirmModal.classList.remove("hidden");
+        if (opts.withInput) {
+          setTimeout(() => confirmModalInput.focus(), 50);
+        }
+      }
+
+      confirmCancelBtn.addEventListener("click", closeConfirmModal);
+      confirmModal.addEventListener("click", (e) => {
+        if (e.target === confirmModal) closeConfirmModal();
+      });
+      confirmOkBtn.addEventListener("click", () => {
+        const val = confirmModalInput.value;
+        const cb = pendingModalAction;
+        closeConfirmModal();
+        if (typeof cb === "function") cb(val);
+      });
+
+      /* NAVIGATION */
+      const pageSections = document.querySelectorAll(".page-section");
+      const navItems = document.querySelectorAll(".nav-item");
+      let currentPage = "home";
+
+      function navigateTo(pageId, scrollTargetId) {
+        currentPage = pageId;
+        pageSections.forEach((sec) => {
+          sec.classList.toggle("active", sec.id === `page-${pageId}`);
+        });
+        navItems.forEach((nav) => {
+          nav.classList.toggle("active", nav.dataset.nav === pageId);
+        });
+        if (scrollTargetId) {
+          const el = document.getElementById(scrollTargetId);
+          if (el) {
+            el.scrollIntoView({ behavior: "smooth", block: "start" });
+            return;
+          }
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      navItems.forEach((btn) => {
+        btn.addEventListener("click", () => navigateTo(btn.dataset.nav));
+      });
+
+      document.querySelectorAll("[data-nav]").forEach((el) => {
+        if (el.classList.contains("nav-item")) return;
+        el.addEventListener("click", () => navigateTo(el.dataset.nav));
+      });
+
+      /* FINGERPRINT LOCK */
+      const lockScreen = document.getElementById("lockScreen");
+      const headerLockBtn = document.getElementById("headerLockBtn");
+      const fingerprintHoldBtn = document.getElementById("fingerprintHoldBtn");
+      const fingerprintStatusText = document.getElementById("fingerprintStatusText");
+      const fingerprintProgressBar = document.getElementById("fingerprintProgressBar");
+
+      let fpProgress = 0;
+      let fpInterval = null;
+      let isLocked = true;
+
+      function setFingerprintUI(pct, label) {
+        fpProgress = Math.max(0, Math.min(100, pct));
+        fingerprintProgressBar.style.width = `${fpProgress}%`;
+        fingerprintStatusText.textContent = label;
+      }
+
+      function stopFingerprintHold(resetIfIncomplete) {
+        clearInterval(fpInterval);
+        fpInterval = null;
+        fingerprintHoldBtn.classList.remove("holding");
+        if (resetIfIncomplete && fpProgress < 100) {
+          setFingerprintUI(0, "0% • Tahan jari Anda...");
+        }
+      }
+
+      function unlockApp() {
+        stopFingerprintHold(false);
+        isLocked = false;
+        lockScreen.classList.add("hidden");
+        setFingerprintUI(0, "0% • Tahan jari Anda...");
+        if (appData.settings.aquariumFishCount > 0 && currentPage === "more") {
+          startAquariumLoop();
+        }
+      }
+
+      function lockApp() {
+        stopFingerprintHold(true);
+        isLocked = true;
+        stopBreathingTimer(true);
+        stopRestTimer(true);
+        stopSoundEngine(false);
+        stopAquariumLoop();
+        lockScreen.classList.remove("hidden");
+      }
+
+      function startFingerprintHold(e) {
+        if (e && e.cancelable) e.preventDefault();
+        if (fpInterval) return;
+        fingerprintHoldBtn.classList.add("holding");
+        fpInterval = setInterval(() => {
+          fpProgress += 4;
+          if (fpProgress >= 100) {
+            setFingerprintUI(100, "100% • Terbuka");
+            unlockApp();
+          } else {
+            setFingerprintUI(fpProgress, `${fpProgress}% • Memindai sidik jari...`);
+          }
+        }, 45);
+      }
+
+      fingerprintHoldBtn.addEventListener("pointerdown", startFingerprintHold);
+      window.addEventListener("pointerup", () => stopFingerprintHold(true));
+      window.addEventListener("pointercancel", () => stopFingerprintHold(true));
+      headerLockBtn.addEventListener("click", lockApp);
+
+      /* NOTIFICATIONS */
+      const headerNotifBtn = document.getElementById("headerNotifBtn");
+      function updateNotifButtonUI() {
+        headerNotifBtn.classList.toggle("active", Boolean(appData.settings.notifEnabled));
+        headerNotifBtn.textContent = appData.settings.notifEnabled ? "Notif On" : "Notif";
+      }
+
+      headerNotifBtn.addEventListener("click", async () => {
+        if (!appData.settings.notifEnabled) {
+          if ("Notification" in window && Notification.permission === "default") {
+            try {
+              const perm = await Notification.requestPermission();
+              if (perm === "granted") {
+                new Notification("RUANG TENANG", { body: "Pengingat jeda dan cek perasaan diaktifkan." });
+              }
+            } catch (err) {
+              // Fallback to in-app toast
+            }
+          }
+          appData.settings.notifEnabled = true;
+          saveData();
+          updateNotifButtonUI();
+          showToast("Pengingat lembut aktif di aplikasi.", "success");
+        } else {
+          appData.settings.notifEnabled = false;
+          saveData();
+          updateNotifButtonUI();
+          showToast("Pengingat dimatikan.", "info");
+        }
+      });
+
+      /* HOME / DASHBOARD */
+      const greetingBadge = document.getElementById("greetingBadge");
+      const comfortMessageText = document.getElementById("comfortMessageText");
+      const nextComfortBtn = document.getElementById("nextComfortBtn");
+      const goMoodFromHomeBtn = document.getElementById("goMoodFromHomeBtn");
+      const lastMoodMeta = document.getElementById("lastMoodMeta");
+      const lastMoodBadge = document.getElementById("lastMoodBadge");
+      const lastMoodNote = document.getElementById("lastMoodNote");
+
+      function updateGreeting() {
+        const hour = new Date().getHours();
+        if (hour < 11) greetingBadge.textContent = "Selamat pagi";
+        else if (hour < 15) greetingBadge.textContent = "Selamat siang";
+        else if (hour < 18) greetingBadge.textContent = "Selamat sore";
+        else greetingBadge.textContent = "Selamat malam";
+      }
+
+      function renderDashboard() {
+        updateGreeting();
+        const msg = COMFORT_MESSAGES[appData.settings.comfortIndex % COMFORT_MESSAGES.length];
+        comfortMessageText.textContent = msg;
+
+        const latestMood = appData.moods[0];
+        if (!latestMood) {
+          lastMoodMeta.textContent = "Belum ada catatan mood";
+          lastMoodBadge.textContent = "-";
+          lastMoodNote.textContent = "Catat suasana hatimu agar lebih mudah mengenali ritme hari ini.";
+        } else {
+          lastMoodMeta.textContent = formatDateTime(latestMood.createdAt);
+          lastMoodBadge.textContent = `${latestMood.emoji || "✨"} ${latestMood.mood}`;
+          lastMoodNote.textContent = latestMood.note || "Tidak ada catatan tambahan.";
+        }
+      }
+
+      nextComfortBtn.addEventListener("click", () => {
+        appData.settings.comfortIndex = (appData.settings.comfortIndex + 1) % COMFORT_MESSAGES.length;
+        saveData();
+        renderDashboard();
+      });
+
+      goMoodFromHomeBtn.addEventListener("click", () => navigateTo("mood"));
+
+      /* CURHAT */
+      const curhatForm = document.getElementById("curhatForm");
+      const curhatTitleInput = document.getElementById("curhatTitleInput");
+      const curhatBodyInput = document.getElementById("curhatBodyInput");
+      const curhatListEl = document.getElementById("curhatList");
+      const curhatCountBadge = document.getElementById("curhatCountBadge");
+
+      function renderCurhatList() {
+        curhatCountBadge.textContent = `${appData.curhat.length} catatan`;
+        if (!appData.curhat.length) {
+          curhatListEl.innerHTML = `<div class="empty-state"><p class="empty-title">Belum ada curhatan</p><p class="empty-desc">Tuliskan apa yang sedang kamu rasakan tanpa beban.</p></div>`;
+          return;
+        }
+        curhatListEl.innerHTML = appData.curhat.map((item) => `
+          <article class="entry-card">
+            <div class="entry-top">
+              <div>
+                <div class="entry-title">${escapeHTML(item.title || "Curhatan Tanpa Judul")}</div>
+                <div class="entry-meta">${escapeHTML(formatDateTime(item.createdAt))}</div>
+              </div>
+              <button type="button" class="btn btn-sm btn-danger" data-del-curhat="${escapeHTML(item.id)}">Hapus</button>
+            </div>
+            <p class="entry-body">${escapeHTML(item.body)}</p>
+          </article>
+        `).join("");
+
+        curhatListEl.querySelectorAll("[data-del-curhat]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.delCurhat;
+            openModalDialog({
+              title: "Hapus Curhatan?",
+              message: "Yakin ingin menghapus catatan curhat ini?",
+              confirmText: "Ya, Hapus",
+              onConfirm: () => {
+                appData.curhat = appData.curhat.filter((x) => x.id !== id);
+                saveData();
+                renderCurhatList();
+                showToast("Curhatan dihapus.", "info");
+              }
+            });
+          });
+        });
+      }
+
+      curhatForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const body = curhatBodyInput.value.trim();
+        if (!body) return;
+        appData.curhat.unshift({
+          id: createId("curhat"),
+          title: curhatTitleInput.value.trim(),
+          body,
+          createdAt: new Date().toISOString()
+        });
+        saveData();
+        curhatTitleInput.value = "";
+        curhatBodyInput.value = "";
+        renderCurhatList();
+        showToast("Curhatan tersimpan.", "success");
+      });
+
+      /* MOOD */
+      const moodOptionsContainer = document.getElementById("moodOptionsContainer");
+      const selectedMoodPreview = document.getElementById("selectedMoodPreview");
+      const moodForm = document.getElementById("moodForm");
+      const moodNoteInput = document.getElementById("moodNoteInput");
+      const moodListEl = document.getElementById("moodList");
+
+      function renderMoodOptions() {
+        const current = appData.settings.selectedMood;
+        const found = MOOD_OPTIONS.find((m) => m.label === current) || MOOD_OPTIONS[0];
+        selectedMoodPreview.textContent = `${found.emoji} ${found.label}`;
+
+        moodOptionsContainer.innerHTML = MOOD_OPTIONS.map((m) => `
+          <button type="button" class="mood-option ${m.label === found.label ? "selected" : ""}" data-mood-label="${escapeHTML(m.label)}">
+            <span>${m.emoji}</span>
+            <span>${escapeHTML(m.label)}</span>
+          </button>
+        `).join("");
+
+        moodOptionsContainer.querySelectorAll("[data-mood-label]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            appData.settings.selectedMood = btn.dataset.moodLabel;
+            saveData();
+            renderMoodOptions();
+          });
+        });
+      }
+
+      function renderMoodList() {
+        if (!appData.moods.length) {
+          moodListEl.innerHTML = `<div class="empty-state"><p class="empty-title">Belum ada riwayat mood</p><p class="empty-desc">Simpan mood pertamamu di atas.</p></div>`;
+          return;
+        }
+        moodListEl.innerHTML = appData.moods.map((m) => `
+          <article class="entry-card">
+            <div class="entry-top">
+              <div>
+                <div class="entry-title">${escapeHTML(m.emoji || "✨")} ${escapeHTML(m.mood)}</div>
+                <div class="entry-meta">${escapeHTML(formatDateTime(m.createdAt))}</div>
+              </div>
+              <button type="button" class="btn btn-sm btn-danger" data-del-mood="${escapeHTML(m.id)}">Hapus</button>
+            </div>
+            <p class="entry-body">${escapeHTML(m.note || "Tanpa catatan tambahan.")}</p>
+          </article>
+        `).join("");
+
+        moodListEl.querySelectorAll("[data-del-mood]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.delMood;
+            openModalDialog({
+              title: "Hapus Riwayat Mood?",
+              message: "Catatan mood ini akan dihapus dari perangkat.",
+              confirmText: "Ya, Hapus",
+              onConfirm: () => {
+                appData.moods = appData.moods.filter((x) => x.id !== id);
+                saveData();
+                renderMoodSection();
+                renderDashboard();
+                showToast("Riwayat mood dihapus.", "info");
+              }
+            });
+          });
+        });
+      }
+
+      function renderMoodSection() {
+        renderMoodOptions();
+        renderMoodList();
+      }
+
+      moodForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const moodLabel = appData.settings.selectedMood || "Sangat Senang";
+        const meta = MOOD_OPTIONS.find((m) => m.label === moodLabel) || MOOD_OPTIONS[0];
+        appData.moods.unshift({
+          id: createId("mood"),
+          mood: meta.label,
+          emoji: meta.emoji,
+          note: moodNoteInput.value.trim(),
+          createdAt: new Date().toISOString()
+        });
+        saveData();
+        moodNoteInput.value = "";
+        renderMoodSection();
+        renderDashboard();
+        showToast("Mood harian tersimpan.", "success");
+      });
+
+      /* DIARY */
+      const diaryForm = document.getElementById("diaryForm");
+      const diaryDateInput = document.getElementById("diaryDateInput");
+      const diaryTitleInput = document.getElementById("diaryTitleInput");
+      const diaryBodyInput = document.getElementById("diaryBodyInput");
+      const diaryListEl = document.getElementById("diaryList");
+      const diaryCountBadge = document.getElementById("diaryCountBadge");
+
+      function renderDiaryList() {
+        diaryCountBadge.textContent = `${appData.diary.length} entri`;
+        if (!appData.diary.length) {
+          diaryListEl.innerHTML = `<div class="empty-state"><p class="empty-title">Belum ada jurnal harian</p><p class="empty-desc">Mulai tulis satu cerita kecil harimu.</p></div>`;
+          return;
+        }
+        diaryListEl.innerHTML = appData.diary.map((d) => `
+          <article class="entry-card">
+            <div class="entry-top">
+              <div>
+                <div class="entry-title">${escapeHTML(d.title)}</div>
+                <div class="entry-meta">Tanggal: ${escapeHTML(formatShortDate(d.date))}</div>
+              </div>
+              <button type="button" class="btn btn-sm btn-danger" data-del-diary="${escapeHTML(d.id)}">Hapus</button>
+            </div>
+            <p class="entry-body">${escapeHTML(d.body)}</p>
+          </article>
+        `).join("");
+
+        diaryListEl.querySelectorAll("[data-del-diary]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.delDiary;
+            openModalDialog({
+              title: "Hapus Jurnal?",
+              message: "Catatan jurnal ini akan dihapus permanen.",
+              confirmText: "Ya, Hapus",
+              onConfirm: () => {
+                appData.diary = appData.diary.filter((x) => x.id !== id);
+                saveData();
+                renderDiaryList();
+                showToast("Jurnal dihapus.", "info");
+              }
+            });
+          });
+        });
+      }
+
+      diaryForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const title = diaryTitleInput.value.trim();
+        const body = diaryBodyInput.value.trim();
+        if (!title || !body) return;
+        appData.diary.unshift({
+          id: createId("diary"),
+          date: diaryDateInput.value || getLocalTodayISO(),
+          title,
+          body,
+          createdAt: new Date().toISOString()
+        });
+        saveData();
+        diaryTitleInput.value = "";
+        diaryBodyInput.value = "";
+        renderDiaryList();
+        showToast("Jurnal tersimpan.", "success");
+      });
+
+      /* WAKTU ISTIRAHAT */
+      const headerRestBtn = document.getElementById("headerRestBtn");
+      const restTimerDisplay = document.getElementById("restTimerDisplay");
+      const restStatusBadge = document.getElementById("restStatusBadge");
+      const restHintText = document.getElementById("restHintText");
+      const restStartBtn = document.getElementById("restStartBtn");
+      const restPauseBtn = document.getElementById("restPauseBtn");
+      const restResetBtn = document.getElementById("restResetBtn");
+
+      let restRemaining = (appData.settings.restMinutes || 5) * 60;
+      let restInterval = null;
+      let restRunning = false;
+
+      function formatMMSS(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const mm = String(Math.floor(s / 60)).padStart(2, "0");
+        const ss = String(s % 60).padStart(2, "0");
+        return `${mm}:${ss}`;
+      }
+
+      function updateRestUI() {
+        restTimerDisplay.textContent = formatMMSS(restRemaining);
+        restStatusBadge.textContent = restRunning ? "Berjalan" : (restRemaining < (appData.settings.restMinutes || 5) * 60 ? "Dijeda" : "Siap");
+        document.querySelectorAll("[data-rest-preset]").forEach((btn) => {
+          btn.classList.toggle("active", Number(btn.dataset.restPreset) === Number(appData.settings.restMinutes || 5));
+        });
+      }
+
+      function stopRestTimer(resetToo) {
+        clearInterval(restInterval);
+        restInterval = null;
+        restRunning = false;
+        if (resetToo) {
+          restRemaining = (appData.settings.restMinutes || 5) * 60;
+        }
+        updateRestUI();
+      }
+
+      function startRestTimer() {
+        if (restRunning) return;
+        if (restRemaining <= 0) {
+          restRemaining = (appData.settings.restMinutes || 5) * 60;
+        }
+        restRunning = true;
+        restHintText.textContent = "Waktu istirahat sedang berjalan. Lepaskan ketegangan sebentar.";
+        updateRestUI();
+        restInterval = setInterval(() => {
+          restRemaining -= 1;
+          updateRestUI();
+          if (restRemaining <= 0) {
+            stopRestTimer(true);
+            restHintText.textContent = "Waktu istirahat selesai. Semoga terasa lebih segar.";
+            showToast("Waktu istirahat selesai!", "success");
+          }
+        }, 1000);
+      }
+
+      document.querySelectorAll("[data-rest-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const mins = Number(btn.dataset.restPreset);
+          appData.settings.restMinutes = mins;
+          saveData();
+          stopRestTimer(true);
+          restHintText.textContent = `Durasi istirahat diatur ke ${mins} menit.`;
+        });
+      });
+
+      restStartBtn.addEventListener("click", startRestTimer);
+      restPauseBtn.addEventListener("click", () => {
+        stopRestTimer(false);
+        restHintText.textContent = "Timer istirahat dijeda.";
+      });
+      restResetBtn.addEventListener("click", () => {
+        stopRestTimer(true);
+        restHintText.textContent = "Timer istirahat direset.";
+      });
+      headerRestBtn.addEventListener("click", () => navigateTo("more", "restPanel"));
+
+      /* LATIHAN PERNAPASAN */
+      const headerBreathBtn = document.getElementById("headerBreathBtn");
+      const breathOrbWrap = document.getElementById("breathOrbWrap");
+      const breathPhaseLabel = document.getElementById("breathPhaseLabel");
+      const breathSecLabel = document.getElementById("breathSecLabel");
+      const breathRemainingLabel = document.getElementById("breathRemainingLabel");
+      const breathSessionBadge = document.getElementById("breathSessionBadge");
+      const breathStartBtn = document.getElementById("breathStartBtn");
+      const breathPauseBtn = document.getElementById("breathPauseBtn");
+      const breathResetBtn = document.getElementById("breathResetBtn");
+
+      const BREATH_PHASES = [
+        { key: "inhale", label: "TARIK NAPAS", seconds: 4 },
+        { key: "hold", label: "TAHAN", seconds: 4 },
+        { key: "exhale", label: "HEMBUSKAN", seconds: 6 }
+      ];
+
+      let breathPhaseIdx = 0;
+      let breathPhaseSec = BREATH_PHASES[0].seconds;
+      let breathSessionSec = (appData.settings.breathMinutes || 1) * 60;
+      let breathInterval = null;
+      let breathRunning = false;
+
+      function updateBreathingUI() {
+        const phase = BREATH_PHASES[breathPhaseIdx] || BREATH_PHASES[0];
+        breathPhaseLabel.textContent = breathRunning ? phase.label : "SIAP";
+        breathSecLabel.textContent = `${breathPhaseSec}s`;
+        breathRemainingLabel.textContent = `Sisa sesi: ${formatMMSS(breathSessionSec)}`;
+        breathSessionBadge.textContent = breathRunning ? "Aktif" : "Siap";
+        breathOrbWrap.classList.remove("inhale", "hold", "exhale");
+        if (breathRunning) {
+          breathOrbWrap.classList.add(phase.key);
+        }
+        document.querySelectorAll("[data-breath-min]").forEach((btn) => {
+          btn.classList.toggle("active", Number(btn.dataset.breathMin) === Number(appData.settings.breathMinutes || 1));
+        });
+      }
+
+      function stopBreathingTimer(resetToo) {
+        clearInterval(breathInterval);
+        breathInterval = null;
+        breathRunning = false;
+        if (resetToo) {
+          breathPhaseIdx = 0;
+          breathPhaseSec = BREATH_PHASES[0].seconds;
+          breathSessionSec = (appData.settings.breathMinutes || 1) * 60;
+        }
+        updateBreathingUI();
+      }
+
+      function startBreathingTimer() {
+        if (breathRunning) return;
+        if (breathSessionSec <= 0) {
+          breathSessionSec = (appData.settings.breathMinutes || 1) * 60;
+        }
+        breathRunning = true;
+        updateBreathingUI();
+        breathInterval = setInterval(() => {
+          breathSessionSec -= 1;
+          breathPhaseSec -= 1;
+          if (breathPhaseSec <= 0) {
+            breathPhaseIdx = (breathPhaseIdx + 1) % BREATH_PHASES.length;
+            breathPhaseSec = BREATH_PHASES[breathPhaseIdx].seconds;
+          }
+          updateBreathingUI();
+          if (breathSessionSec <= 0) {
+            stopBreathingTimer(true);
+            showToast("Sesi pernapasan selesai.", "success");
+          }
+        }, 1000);
+      }
+
+      document.querySelectorAll("[data-breath-min]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          appData.settings.breathMinutes = Number(btn.dataset.breathMin);
+          saveData();
+          stopBreathingTimer(true);
+        });
+      });
+
+      breathStartBtn.addEventListener("click", startBreathingTimer);
+      breathPauseBtn.addEventListener("click", () => stopBreathingTimer(false));
+      breathResetBtn.addEventListener("click", () => stopBreathingTimer(true));
+      headerBreathBtn.addEventListener("click", () => navigateTo("more", "breathingPanel"));
+
+      /* TERAPI SUARA (WEB AUDIO SYNTHESIS) */
+      const headerSoundBtn = document.getElementById("headerSoundBtn");
+      const soundPresetList = document.getElementById("soundPresetList");
+      const soundVolumeSlider = document.getElementById("soundVolumeSlider");
+      const soundVolumeLabel = document.getElementById("soundVolumeLabel");
+      const soundAutoTimerSelect = document.getElementById("soundAutoTimerSelect");
+      const soundToggleBtn = document.getElementById("soundToggleBtn");
+      const soundStopBtn = document.getElementById("soundStopBtn");
+      const soundStatusBadge = document.getElementById("soundStatusBadge");
+
+      let audioCtx = null;
+      let masterGain = null;
+      let noiseSource = null;
+      let soundAutoTimeout = null;
+      let soundPlaying = false;
+
+      function renderSoundPresets() {
+        soundPresetList.innerHTML = Object.entries(SOUND_META).map(([key, info]) => `
+          <button type="button" class="sound-card ${appData.settings.soundPreset === key ? "selected" : ""}" data-sound-key="${key}">
+            <div>
+              <div class="sound-name">${escapeHTML(info.label)}</div>
+              <div class="sound-desc">${escapeHTML(info.desc)}</div>
+            </div>
+            <span class="tag-pill">${appData.settings.soundPreset === key ? "Dipilih" : "Pilih"}</span>
+          </button>
+        `).join("");
+
+        soundPresetList.querySelectorAll("[data-sound-key]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            appData.settings.soundPreset = btn.dataset.soundKey;
+            saveData();
+            renderSoundPresets();
+            if (soundPlaying) {
+              stopSoundEngine(false);
+              startSoundEngine();
+            }
+          });
+        });
+      }
+
+      function updateSoundUI() {
+        soundVolumeSlider.value = String(appData.settings.soundVolume);
+        soundVolumeLabel.textContent = `${appData.settings.soundVolume}%`;
+        soundAutoTimerSelect.value = String(appData.settings.soundTimerMinutes);
+        soundStatusBadge.textContent = soundPlaying ? "Memutar" : "Mati";
+        headerSoundBtn.classList.toggle("active", soundPlaying);
+        soundToggleBtn.textContent = soundPlaying ? "Sedang Diputar" : "Putar Suara";
+        renderSoundPresets();
+      }
+
+      function stopSoundEngine(keepSelected) {
+        clearTimeout(soundAutoTimeout);
+        soundAutoTimeout = null;
+        if (noiseSource) {
+          try { noiseSource.stop(); } catch (e) {}
+          try { noiseSource.disconnect(); } catch (e) {}
+          noiseSource = null;
+        }
+        soundPlaying = false;
+        if (!keepSelected) {
+          updateSoundUI();
+        } else {
+          updateSoundUI();
+        }
+      }
+
+      function startSoundEngine() {
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) {
+            showToast("Audio tidak didukung di browser ini.", "warning");
+            return;
+          }
+          if (!audioCtx) {
+            audioCtx = new AudioContextClass();
+            masterGain = audioCtx.createGain();
+            masterGain.connect(audioCtx.destination);
+          }
+          if (audioCtx.state === "suspended") {
+            audioCtx.resume();
+          }
+
+          stopSoundEngine(true);
+
+          const bufferSize = audioCtx.sampleRate * 3;
+          const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+          const data = buffer.getChannelData(0);
+          let lastOut = 0;
+          for (let i = 0; i < bufferSize; i++) {
+            const white = Math.random() * 2 - 1;
+            data[i] = (lastOut + 0.02 * white) / 1.02;
+            lastOut = data[i];
+            data[i] *= 2.8;
+          }
+
+          const src = audioCtx.createBufferSource();
+          src.buffer = buffer;
+          src.loop = true;
+
+          const filter = audioCtx.createBiquadFilter();
+          const preset = appData.settings.soundPreset;
+          if (preset === "rain") {
+            filter.type = "bandpass";
+            filter.frequency.value = 1100;
+            filter.Q.value = 0.7;
+          } else if (preset === "waves") {
+            filter.type = "lowpass";
+            filter.frequency.value = 420;
+          } else if (preset === "forest") {
+            filter.type = "bandpass";
+            filter.frequency.value = 680;
+            filter.Q.value = 1.1;
+          } else {
+            filter.type = "lowpass";
+            filter.frequency.value = 260;
+          }
+
+          const vol = (Number(appData.settings.soundVolume) / 100) * 0.35;
+          masterGain.gain.setValueAtTime(vol, audioCtx.currentTime);
+
+          src.connect(filter);
+          filter.connect(masterGain);
+          src.start();
+          noiseSource = src;
+          soundPlaying = true;
+
+          const mins = Number(appData.settings.soundTimerMinutes || 0);
+          if (mins > 0) {
+            soundAutoTimeout = setTimeout(() => {
+              stopSoundEngine(true);
+              showToast("Terapi suara berhenti otomatis sesuai timer.", "info");
+            }, mins * 60 * 1000);
+          }
+
+          updateSoundUI();
+        } catch (err) {
+          showToast("Gagal memutar suara ambient.", "warning");
+        }
+      }
+
+      soundVolumeSlider.addEventListener("input", () => {
+        appData.settings.soundVolume = Number(soundVolumeSlider.value);
+        saveData();
+        soundVolumeLabel.textContent = `${appData.settings.soundVolume}%`;
+        if (masterGain && audioCtx) {
+          masterGain.gain.setValueAtTime((appData.settings.soundVolume / 100) * 0.35, audioCtx.currentTime);
+        }
+      });
+
+      soundAutoTimerSelect.addEventListener("change", () => {
+        appData.settings.soundTimerMinutes = Number(soundAutoTimerSelect.value);
+        saveData();
+        if (soundPlaying) {
+          startSoundEngine();
+        }
+      });
+
+      soundToggleBtn.addEventListener("click", () => {
+        if (soundPlaying) {
+          stopSoundEngine(true);
+        } else {
+          startSoundEngine();
+        }
+      });
+
+      soundStopBtn.addEventListener("click", () => stopSoundEngine(true));
+      headerSoundBtn.addEventListener("click", () => navigateTo("more", "soundPanel"));
+
+      /* HYDRATION */
+      const waterCountBadge = document.getElementById("waterCountBadge");
+      const waterCupsGrid = document.getElementById("waterCupsGrid");
+      const addWaterBtn = document.getElementById("addWaterBtn");
+      const resetWaterBtn = document.getElementById("resetWaterBtn");
+
+      function getTodayWaterCount() {
+        const today = getLocalTodayISO();
+        return Number(appData.hydration[today] || 0);
+      }
+
+      function setTodayWaterCount(count) {
+        const today = getLocalTodayISO();
+        appData.hydration[today] = Math.max(0, Math.min(12, count));
+        saveData();
+        renderHydrationSection();
+      }
+
+      function renderHydrationSection() {
+        const count = getTodayWaterCount();
+        waterCountBadge.textContent = `${count} / 8 gelas`;
+        let html = "";
+        for (let i = 1; i <= 8; i++) {
+          const filled = i <= count;
+          html += `<button type="button" class="water-cup ${filled ? "filled" : ""}" data-water-cup="${i}">${filled ? "💧" : "🥛"} Gelas ${i}</button>`;
+        }
+        waterCupsGrid.innerHTML = html;
+        waterCupsGrid.querySelectorAll("[data-water-cup]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const val = Number(btn.dataset.waterCup);
+            setTodayWaterCount(val === count ? val - 1 : val);
+          });
+        });
+      }
+
+      addWaterBtn.addEventListener("click", () => {
+        setTodayWaterCount(getTodayWaterCount() + 1);
+        showToast("Catatan air putih ditambah.", "success");
+      });
+
+      resetWaterBtn.addEventListener("click", () => {
+        openModalDialog({
+          title: "Reset Air Hari Ini?",
+          message: "Jumlah gelas air putih hari ini akan dikembalikan ke 0.",
+          confirmText: "Ya, Reset",
+          onConfirm: () => {
+            setTodayWaterCount(0);
+            showToast("Catatan air hari ini direset.", "info");
+          }
+        });
+      });
+
+      /* VIRTUAL AQUARIUM */
+      const aquariumTank = document.getElementById("aquariumTank");
+      const aquariumCountBadge = document.getElementById("aquariumCountBadge");
+      const addFishBtn = document.getElementById("addFishBtn");
+      const feedFishBtn = document.getElementById("feedFishBtn");
+      const resetFishBtn = document.getElementById("resetFishBtn");
+
+      let fishes = [];
+      let aquariumRaf = null;
+      let lastAquaTime = 0;
+
+      function spawnBubble(x, y, size) {
+        if (!aquariumTank) return;
+        const b = document.createElement("span");
+        b.className = "aqua-bubble";
+        const sz = size || (6 + Math.random() * 8);
+        b.style.width = `${sz}px`;
+        b.style.height = `${sz}px`;
+        b.style.left = `${Math.max(8, Math.min(aquariumTank.clientWidth - 18, x))}px`;
+        b.style.top = `${Math.max(12, Math.min(aquariumTank.clientHeight - 16, y))}px`;
+        aquariumTank.appendChild(b);
+        setTimeout(() => b.remove(), 1800);
+      }
+
+      function syncAquariumFishes() {
+        const targetCount = appData.settings.aquariumFishCount;
+        aquariumCountBadge.textContent = `${targetCount} ikan`;
+        aquariumTank.querySelectorAll(".aqua-fish").forEach((el) => el.remove());
+        fishes = [];
+
+        const w = Math.max(240, aquariumTank.clientWidth || 320);
+        const h = aquariumTank.clientHeight || 220;
+
+        for (let i = 0; i < targetCount; i++) {
+          const el = document.createElement("div");
+          el.className = "aqua-fish";
+          el.textContent = FISH_EMOJIS[i % FISH_EMOJIS.length];
+          aquariumTank.appendChild(el);
+
+          const dir = i % 2 === 0 ? 1 : -1;
+          fishes.push({
+            el,
+            x: 20 + ((i * 57) % Math.max(60, w - 60)),
+            y: 28 + ((i * 39) % Math.max(50, h - 64)),
+            vx: dir * (24 + (i % 4) * 7),
+            phase: i * 1.1
+          });
+        }
+      }
+
+      function stepAquarium(ts) {
+        if (isLocked || currentPage !== "more") {
+          aquariumRaf = null;
+          return;
+        }
+        if (!lastAquaTime) lastAquaTime = ts;
+        const dt = Math.min(0.05, (ts - lastAquaTime) / 1000);
+        lastAquaTime = ts;
+
+        const w = Math.max(120, aquariumTank.clientWidth || 320);
+        const h = aquariumTank.clientHeight || 220;
+
+        fishes.forEach((f) => {
+          f.phase += dt * 2.2;
+          f.x += f.vx * dt;
+          if (f.x < 10) {
+            f.x = 10;
+            f.vx = Math.abs(f.vx);
+          } else if (f.x > w - 36) {
+            f.x = w - 36;
+            f.vx = -Math.abs(f.vx);
+          }
+          const bobY = f.y + Math.sin(f.phase) * 7;
+          const flip = f.vx >= 0 ? -1 : 1;
+          f.el.style.transform = `translate3d(${f.x.toFixed(1)}px, ${bobY.toFixed(1)}px, 0) scaleX(${flip})`;
+        });
+
+        aquariumRaf = requestAnimationFrame(stepAquarium);
+      }
+
+      function startAquariumLoop() {
+        if (aquariumRaf || isLocked) return;
+        lastAquaTime = 0;
+        aquariumRaf = requestAnimationFrame(stepAquarium);
+      }
+
+      function stopAquariumLoop() {
+        if (aquariumRaf) {
+          cancelAnimationFrame(aquariumRaf);
+          aquariumRaf = null;
+        }
+      }
+
+      aquariumTank.addEventListener("pointerdown", (e) => {
+        const rect = aquariumTank.getBoundingClientRect();
+        spawnBubble(e.clientX - rect.left, e.clientY - rect.top, 9);
+      });
+
+      addFishBtn.addEventListener("click", () => {
+        if (appData.settings.aquariumFishCount >= 12) {
+          showToast("Maksimal 12 ikan di akuarium.", "info");
+          return;
+        }
+        appData.settings.aquariumFishCount += 1;
+        saveData();
+        syncAquariumFishes();
+        startAquariumLoop();
+      });
+
+      feedFishBtn.addEventListener("click", () => {
+        const w = aquariumTank.clientWidth || 300;
+        const h = aquariumTank.clientHeight || 200;
+        for (let i = 0; i < 6; i++) {
+          spawnBubble(24 + Math.random() * (w - 48), 40 + Math.random() * (h - 60), 7 + Math.random() * 6);
+        }
+      });
+
+      resetFishBtn.addEventListener("click", () => {
+        appData.settings.aquariumFishCount = 4;
+        saveData();
+        syncAquariumFishes();
+        startAquariumLoop();
+      });
+
+      /* REFLEKSI SYUKUR */
+      const gratitudeForm = document.getElementById("gratitudeForm");
+      const gratitudeInput = document.getElementById("gratitudeInput");
+      const gratitudeListEl = document.getElementById("gratitudeList");
+      const gratitudeCountBadge = document.getElementById("gratitudeCountBadge");
+
+      function renderGratitudeList() {
+        gratitudeCountBadge.textContent = `${appData.gratitude.length} catatan`;
+        if (!appData.gratitude.length) {
+          gratitudeListEl.innerHTML = `<div class="empty-state"><p class="empty-title">Belum ada catatan syukur</p><p class="empty-desc">Tuliskan satu hal kecil yang kamu syukuri hari ini.</p></div>`;
+          return;
+        }
+        gratitudeListEl.innerHTML = appData.gratitude.map((g) => `
+          <article class="entry-card">
+            <div class="entry-top">
+              <div>
+                <div class="entry-title">${escapeHTML(g.text)}</div>
+                <div class="entry-meta">${escapeHTML(formatDateTime(g.createdAt))}</div>
+              </div>
+              <button type="button" class="btn btn-sm btn-danger" data-del-gratitude="${escapeHTML(g.id)}">Hapus</button>
+            </div>
+          </article>
+        `).join("");
+
+        gratitudeListEl.querySelectorAll("[data-del-gratitude]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.delGratitude;
+            openModalDialog({
+              title: "Hapus Catatan Syukur?",
+              message: "Catatan syukur ini akan dihapus dari perangkat.",
+              confirmText: "Ya, Hapus",
+              onConfirm: () => {
+                appData.gratitude = appData.gratitude.filter((x) => x.id !== id);
+                saveData();
+                renderGratitudeList();
+                showToast("Catatan syukur dihapus.", "info");
+              }
+            });
+          });
+        });
+      }
+
+      gratitudeForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const text = gratitudeInput.value.trim();
+        if (!text) return;
+        appData.gratitude.unshift({
+          id: createId("grat"),
+          text,
+          createdAt: new Date().toISOString()
+        });
+        saveData();
+        gratitudeInput.value = "";
+        renderGratitudeList();
+        showToast("Catatan syukur tersimpan.", "success");
+      });
+
+      /* SURAT DIRI MASA DEPAN */
+      const letterForm = document.getElementById("letterForm");
+      const letterCreatedDateInput = document.getElementById("letterCreatedDateInput");
+      const letterUnlockDateInput = document.getElementById("letterUnlockDateInput");
+      const letterTitleInput = document.getElementById("letterTitleInput");
+      const letterBodyInput = document.getElementById("letterBodyInput");
+      const lettersListEl = document.getElementById("lettersList");
+      const lettersCountBadge = document.getElementById("lettersCountBadge");
+
+      function isLetterUnlocked(unlockISO) {
+        const today = getLocalTodayISO();
+        return String(unlockISO || today) <= today;
+      }
+
+      function renderLetterList() {
+        lettersCountBadge.textContent = `${appData.letters.length} surat`;
+        if (!appData.letters.length) {
+          lettersListEl.innerHTML = `<div class="empty-state"><p class="empty-title">Belum ada surat masa depan</p><p class="empty-desc">Kirim pesan hangat untuk dibaca di hari mendatang.</p></div>`;
+          return;
+        }
+        lettersListEl.innerHTML = appData.letters.map((l) => {
+          const unlocked = isLetterUnlocked(l.unlockDate);
+          return `
+            <article class="entry-card">
+              <div class="entry-top">
+                <div>
+                  <div class="entry-title">${escapeHTML(l.title)}</div>
+                  <div class="entry-meta">Ditulis: ${escapeHTML(formatShortDate(l.createdDate))} • Buka: ${escapeHTML(formatShortDate(l.unlockDate))} • ${unlocked ? "Terbuka" : "Terkunci"}</div>
+                </div>
+                <button type="button" class="btn btn-sm btn-danger" data-del-letter="${escapeHTML(l.id)}">Hapus</button>
+              </div>
+              <p class="entry-body">${unlocked ? escapeHTML(l.body) : "Surat masih terkunci hingga tanggal pembukaan tiba."}</p>
+            </article>
+          `;
+        }).join("");
+
+        lettersListEl.querySelectorAll("[data-del-letter]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.delLetter;
+            openModalDialog({
+              title: "Hapus Surat Masa Depan?",
+              message: "Surat ini akan dihapus permanen.",
+              confirmText: "Ya, Hapus",
+              onConfirm: () => {
+                appData.letters = appData.letters.filter((x) => x.id !== id);
+                saveData();
+                renderLetterList();
+                showToast("Surat dihapus.", "info");
+              }
+            });
+          });
+        });
+      }
+
+      letterForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const title = letterTitleInput.value.trim();
+        const body = letterBodyInput.value.trim();
+        if (!title || !body) return;
+        appData.letters.unshift({
+          id: createId("letter"),
+          createdDate: letterCreatedDateInput.value || getLocalTodayISO(),
+          unlockDate: letterUnlockDateInput.value || getLocalTodayISO(),
+          title,
+          body
+        });
+        saveData();
+        letterTitleInput.value = "";
+        letterBodyInput.value = "";
+        renderLetterList();
+        showToast("Surat masa depan disimpan.", "success");
+      });
+
+      /* BUNGKER CITA-CITA PER TAHUN */
+      const dreamBunkerForm = document.getElementById("dreamBunkerForm");
+      const dreamTargetYearInput = document.getElementById("dreamTargetYearInput");
+      const dreamGoalTitleInput = document.getElementById("dreamGoalTitleInput");
+      const dreamGoalNotesInput = document.getElementById("dreamGoalNotesInput");
+      const dreamBunkerListEl = document.getElementById("dreamBunkerList");
+      const dreamBunkerCountBadge = document.getElementById("dreamBunkerCountBadge");
+      const setDreamPasswordBtn = document.getElementById("setDreamPasswordBtn");
+      const dreamPasswordStatus = document.getElementById("dreamPasswordStatus");
+
+      function isYearUnlocked(targetYear) {
+        const now = new Date();
+        const endOfTargetYear = new Date(Number(targetYear), 11, 31, 23, 59, 59, 999);
+        return now.getTime() >= endOfTargetYear.getTime();
+      }
+
+      function renderDreamBunker() {
+        dreamBunkerCountBadge.textContent = `${appData.dreams.length} cita-cita`;
+        const hasPass = Boolean(appData.settings.dreamPassword);
+        dreamPasswordStatus.textContent = hasPass ? "Password aktif" : "Password belum diatur";
+
+        if (!appData.dreams.length) {
+          dreamBunkerListEl.innerHTML = `<div class="empty-state"><p class="empty-title">Bungker cita-cita masih kosong</p><p class="empty-desc">Simpan cita-cita tahunanmu agar tetap terjaga.</p></div>`;
+          return;
+        }
+
+        dreamBunkerListEl.innerHTML = appData.dreams.map((item) => {
+          const unlocked = isYearUnlocked(item.targetYear);
+          const achieved = Boolean(item.achieved);
+          return `
+            <article class="bunker-card ${achieved ? "achieved" : ""}">
+              <div class="entry-top">
+                <div>
+                  <div class="entry-title">${escapeHTML(item.title)}</div>
+                  <div class="entry-meta">Target: Akhir ${escapeHTML(item.targetYear)} (31 Des) • ${achieved ? "Tercapai" : (unlocked ? "Terbuka" : "Terkunci")}</div>
+                </div>
+                ${achieved
+                  ? `<span class="tag-pill" style="color:var(--success); border-color:rgba(94,234,212,0.4);">Tercapai</span>`
+                  : `<button type="button" class="btn btn-sm btn-primary" data-achieve-dream="${escapeHTML(item.id)}">Tandai Tercapai</button>`
+                }
+              </div>
+              <p class="entry-body">${unlocked || achieved ? escapeHTML(item.notes || "Tidak ada catatan tambahan.") : "Cita-cita terkunci di bungker hingga 31 Desember tahun target."}</p>
+            </article>
+          `;
+        }).join("");
+
+        dreamBunkerListEl.querySelectorAll("[data-achieve-dream]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.achieveDream;
+            const savedPass = appData.settings.dreamPassword;
+            if (!savedPass) {
+              showToast("Atur password bungker terlebih dahulu.", "warning");
+              return;
+            }
+            openModalDialog({
+              title: "Konfirmasi Tercapai",
+              message: "Masukkan password bungker untuk menandai cita-cita ini sebagai tercapai.",
+              confirmText: "Tandai Tercapai",
+              danger: false,
+              withInput: true,
+              placeholder: "Masukkan password bungker...",
+              onConfirm: (entered) => {
+                if (entered !== savedPass) {
+                  showToast("Password bungker salah.", "warning");
+                  return;
+                }
+                const target = appData.dreams.find((d) => d.id === id);
+                if (target) {
+                  target.achieved = true;
+                  target.achievedAt = new Date().toISOString();
+                  saveData();
+                  renderDreamBunker();
+                  showToast("Cita-cita ditandai tercapai!", "success");
+                }
+              }
+            });
+          });
+        });
+      }
+
+      setDreamPasswordBtn.addEventListener("click", () => {
+        openModalDialog({
+          title: "Atur Password Bungker",
+          message: "Buat password untuk menandai cita-cita sebagai tercapai.",
+          confirmText: "Simpan Password",
+          danger: false,
+          withInput: true,
+          placeholder: "Minimal 3 karakter...",
+          onConfirm: (pw) => {
+            const trimmed = String(pw || "").trim();
+            if (trimmed.length < 3) {
+              showToast("Password minimal 3 karakter.", "warning");
+              return;
+            }
+            appData.settings.dreamPassword = trimmed;
+            saveData();
+            renderDreamBunker();
+            showToast("Password bungker tersimpan.", "success");
+          }
+        });
+      });
+
+      dreamBunkerForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const year = Number(dreamTargetYearInput.value);
+        const title = dreamGoalTitleInput.value.trim();
+        if (!Number.isFinite(year) || year < 2024 || year > 2099 || !title) {
+          showToast("Periksa tahun target dan judul cita-cita.", "warning");
+          return;
+        }
+        appData.dreams.unshift({
+          id: createId("dreamgoal"),
+          targetYear: year,
+          title,
+          notes: dreamGoalNotesInput.value.trim(),
+          achieved: false,
+          createdAt: new Date().toISOString()
+        });
+        saveData();
+        dreamGoalTitleInput.value = "";
+        dreamGoalNotesInput.value = "";
+        renderDreamBunker();
+        showToast("Cita-cita masuk ke bungker.", "success");
+      });
+
+      /* DREAM JOURNAL */
+      const dreamJournalForm = document.getElementById("dreamJournalForm");
+      const dreamDateInput = document.getElementById("dreamDateInput");
+      const dreamToneInput = document.getElementById("dreamToneInput");
+      const dreamTitleInput = document.getElementById("dreamTitleInput");
+      const dreamStoryInput = document.getElementById("dreamStoryInput");
+      const dreamJournalListEl = document.getElementById("dreamJournalList");
+      const dreamJournalCountBadge = document.getElementById("dreamJournalCountBadge");
+
+      function renderDreamJournal() {
+        const list = Array.isArray(appData.dreamJournal) ? appData.dreamJournal : [];
+        dreamJournalCountBadge.textContent = `${list.length} mimpi`;
+        if (!list.length) {
+          dreamJournalListEl.innerHTML = `<div class="empty-state"><p class="empty-title">Belum ada catatan mimpi</p><p class="empty-desc">Catat mimpi setelah bangun tidur sebelum detailnya memudar.</p></div>`;
+          return;
+        }
+        dreamJournalListEl.innerHTML = list.map((item) => `
+          <article class="entry-card">
+            <div class="entry-top">
+              <div>
+                <div class="entry-title">${escapeHTML(item.title || "Mimpi Tanpa Judul")}</div>
+                <div class="entry-meta">Bangun: ${escapeHTML(formatShortDate(item.date))} • ${escapeHTML(item.tone || "Tenang & Damai")}</div>
+              </div>
+              <button type="button" class="btn btn-sm btn-danger" data-del-dreamjournal="${escapeHTML(item.id)}">Hapus</button>
+            </div>
+            <p class="entry-body">${escapeHTML(item.story)}</p>
+          </article>
+        `).join("");
+
+        dreamJournalListEl.querySelectorAll("[data-del-dreamjournal]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.delDreamjournal;
+            openModalDialog({
+              title: "Hapus Catatan Mimpi?",
+              message: "Catatan mimpi ini akan dihapus permanen dari perangkat.",
+              confirmText: "Ya, Hapus",
+              onConfirm: () => {
+                appData.dreamJournal = appData.dreamJournal.filter((x) => x.id !== id);
+                saveData();
+                renderDreamJournal();
+                showToast("Catatan mimpi dihapus.", "info");
+              }
+            });
+          });
+        });
+      }
+
+      dreamJournalForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const title = dreamTitleInput.value.trim();
+        const story = dreamStoryInput.value.trim();
+        if (!title || !story) return;
+        appData.dreamJournal.unshift({
+          id: createId("dj"),
+          date: dreamDateInput.value || getLocalTodayISO(),
+          tone: dreamToneInput.value || "Tenang & Damai",
+          title,
+          story,
+          createdAt: new Date().toISOString()
+        });
+        saveData();
+        dreamTitleInput.value = "";
+        dreamStoryInput.value = "";
+        renderDreamJournal();
+        showToast("Mimpi tersimpan di Dream Journal.", "success");
+      });
+
+      /* BACKUP & DELETE ALL */
+      const exportBackupBtn = document.getElementById("exportBackupBtn");
+      const importBackupInput = document.getElementById("importBackupInput");
+      const deleteAllDataBtn = document.getElementById("deleteAllDataBtn");
+
+      exportBackupBtn.addEventListener("click", () => {
+        try {
+          const blob = new Blob([JSON.stringify(appData, null, 2)], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `ruang-tenang-backup-${getLocalTodayISO()}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast("Backup JSON berhasil diunduh.", "success");
+        } catch (err) {
+          showToast("Gagal mengekspor backup.", "warning");
+        }
+      });
+
+      importBackupInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || "{}"));
+            appData = normalizeData(parsed);
+            saveData();
+            refreshAllViews();
+            showToast("Backup JSON berhasil dipulihkan.", "success");
+          } catch (err) {
+            showToast("File backup tidak valid.", "warning");
+          }
+          importBackupInput.value = "";
+        };
+        reader.readAsText(file);
+      });
+
+      deleteAllDataBtn.addEventListener("click", () => {
+        openModalDialog({
+          title: "Hapus Semua Data?",
+          message: "Tindakan ini akan menghapus semua curhat, mood, diary, surat, syukur, mimpi, bungker cita-cita, dan pengaturan di perangkat ini.",
+          confirmText: "Ya, Hapus Semua",
+          onConfirm: () => {
+            stopBreathingTimer(true);
+            stopRestTimer(true);
+            stopSoundEngine(true);
+            appData = getDefaultData();
+            saveData();
+            refreshAllViews();
+            showToast("Semua data telah dihapus.", "info");
+          }
+        });
+      });
+
+      function refreshAllViews() {
+        const todayISO = getLocalTodayISO();
+        if (!diaryDateInput.value) diaryDateInput.value = todayISO;
+        if (!dreamDateInput.value) dreamDateInput.value = todayISO;
+        if (!letterCreatedDateInput.value) letterCreatedDateInput.value = todayISO;
+        if (!letterUnlockDateInput.value) letterUnlockDateInput.value = todayISO;
+        if (!dreamTargetYearInput.value) dreamTargetYearInput.value = String(new Date().getFullYear() + 1);
+
+        updateNotifButtonUI();
+        renderDashboard();
+        renderCurhatList();
+        renderMoodSection();
+        renderDiaryList();
+        renderLetterList();
+        renderGratitudeList();
+        renderDreamJournal();
+        renderDreamBunker();
+        renderHydrationSection();
+        updateBreathingUI();
+        updateRestUI();
+        updateSoundUI();
+        syncAquariumFishes();
+      }
+
+      refreshAllViews();
+    })();
+  </script>
+</body>
+</html>
+```
